@@ -20,6 +20,7 @@ true
 _.path = "/home/vscode/.local/share/mise/installs/http-biber/2.17/bin"
 
 [tasks.buildx]
+depends = ["download-biblatex-gb7714-2025"]
 run = """
 tectonic -X compile main.tex --keep-intermediates \
 && biber main \
@@ -28,7 +29,18 @@ tectonic -X compile main.tex --keep-intermediates \
 """
 
 [tasks.build]
+depends = ["download-biblatex-gb7714-2025"]
 run = "tectonic -X compile main.tex"
+
+[tasks.download-biblatex-gb7714-2025]
+run = """
+if [ ! -f gb7714-2025.bbx ]; then curl -L -o gb7714-2025.bbx 'https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2015/master/gb7714-2025.bbx'; fi
+if [ ! -f gb7714-2025.cbx ]; then curl -L -o gb7714-2025.cbx 'https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2015/master/gb7714-2025.cbx'; fi
+"""
+run_windows = """
+if not exist gb7714-2025.bbx curl.exe -L -o gb7714-2025.bbx "https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2015/master/gb7714-2025.bbx"
+if not exist gb7714-2025.cbx curl.exe -L -o gb7714-2025.cbx "https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2015/master/gb7714-2025.cbx"
+"""
 
 
 [tasks.clean]

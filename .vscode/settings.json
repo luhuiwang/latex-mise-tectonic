@@ -1,11 +1,14 @@
 {
+  "editor.wordWrap": "on",
+  "editor.formatOnSave": true,
   "latex-workshop.latex.tools": [
     {
       "name": "tectonic",
-      "command": "mise",
+      "command": "tectonic",
       "args": [
-        "run",
-        "build"
+        "-X",
+        "compile",
+        "%DOC%.tex"
       ]
     }
   ],
@@ -17,10 +20,39 @@
       ]
     }
   ],
-  "latex-workshop.latex.magic.args.enabled": "false",
-  "latex-workshop.latex.magic.program.enabled": "false",
   "latex-workshop.latex.recipe.default": "tectonic",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux",
+    "*.bbl",
+    "*.bcf",
+    "*.blg",
+    "*.idx",
+    "*.ind",
+    "*.lof",
+    "*.lot",
+    "*.out",
+    "*.toc",
+    "*.acn",
+    "*.acr",
+    "*.alg",
+    "*.glg",
+    "*.glo",
+    "*.gls",
+    "*.ist",
+    "*.fls",
+    "*.log",
+    "*.fdb_latexmk",
+    "*.run.xml",
+    "*.gz"
+  ],
+  "latex-workshop.latex.autoClean.run": "onFailed",
+  "latex-workshop.view.pdf.viewer": "browser",
+  "latex-workshop.view.pdf.tab.editorGroup": "left",
+  "latex-workshop.intellisense.unimathsymbols.enabled": true,
+  "latex-workshop.intellisense.package.enabled": true,
   "latex-workshop.formatting.latex": "tex-fmt",
+  "latex-workshop.formatting.tex-fmt.path": "tex-fmt",
+  "latex-workshop.linting.chktex.exec.path": "chktex",
   "latex-workshop.linting.chktex.exec.args": [
     "-wall",
     "-n22",
