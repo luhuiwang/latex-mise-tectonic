@@ -5,7 +5,7 @@
 ## 特性
 
 - **零 TeX Live 依赖** — Tectonic 自动下载缺失宏包
-- **mise 一键安装** — `mise install` 自动安装 Tectonic、Biber、chktex、tex-fmt
+- **mise 一键安装** — `mise install` 自动安装 Tectonic、Biber、chktex、tex-fmt 及 gb7714-2025 参考文献样式
 - **自动参考文献处理** — `mise run buildx` 一次命令完成编译全流程
 - **VS Code 深度集成** — 预配 LaTeX Workshop（编译/格式化/代码检查）
 - **容器开发支持** — 提供 `.devcontainer/` 配置（Docker / WSLC）
@@ -34,10 +34,12 @@ mise run build
 
 | 命令 | 说明 |
 |------|------|
-| `mise run build` | 单次编译（Tectonic 自动下载宏包） |
-| `mise run buildx` | 分步编译：tectonic → biber → tectonic ×2（完整参考文献处理） |
+| `mise run build` | 编译（Tectonic 自动处理 biber 与 gb7714-2025 样式） |
+| `mise run buildx` | `build` 的别名 |
 | `mise run clean` | 清理 `.aux` `.bbl` `.blg` 等中间文件 |
 | `mise run rebuild` | 清理后重新编译 |
+
+> `mise install` 会通过 `postinstall`（`when = "always"`）将 `gb7714-2025.bbx` / `.cbx` 同步到项目根目录，这些文件已被 `.gitignore` 忽略，因此 Tectonic 和 LaTeX Workshop 无需额外配置搜索路径。
 
 ### VS Code 集成
 
@@ -73,6 +75,7 @@ mise run build
 | biber | `http` | 2.17 | 参考文献处理 |
 | chktex | `conda` | 1.7.9 | LaTeX 代码检查（lint） |
 | tex-fmt | `conda` | 0.5.7 | LaTeX 代码格式化 |
+| biblatex-gb7714-2025 | `http` | `main` | 国标参考文献样式（可固定 tag/commit） |
 
 mise 会自动将各工具的 `bin` 目录加入 `PATH`，无需手动配置。
 

@@ -2,46 +2,41 @@
 "conda:chktex" = "1.7.9"
 "conda:tectonic" = "0.16.9"
 "conda:tex-fmt" = "0.5.7"
-"http:biber" = { version = "2.17", url = "{% if env.OS == 'Windows_NT' %}https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/{{ version }}/binaries/Windows/biber-MSWIN64.zip/download{% else %}https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/{{ version }}/binaries/Linux/biber-linux_x86_64.tar.gz/download{% endif %}", postinstall = """
-{% if env.OS == 'Windows_NT' -%}
-mkdir bin && move biber.exe bin/
-{%- else -%}
-mkdir -p bin
-if [ -f biber ]; then
-    mv biber bin/
-elif [ -f */biber ]; then
-    mv */biber bin/
-fi
-true
-{%- endif %}
-""" }
 
-[tasks.buildx]
-depends = ["download-biblatex-gb7714-2025"]
-run = """
-tectonic -X compile main.tex --keep-intermediates \
-&& biber main \
-&& tectonic -X compile main.tex --keep-intermediates \
-&& tectonic -X compile main.tex --keep-intermediates
-"""
+# 可固定为指定 tag 或 commit，这里以 GitHub 仓库归档包为例
+[tools."http:biblatex-gb7714-2025"]
+version = "main"
+url = "https://github.com/hushidong/biblatex-gb7714-2025/archive/refs/heads/main.tar.gz"
+strip_components = 1
+
+[tools."http:biblatex-gb7714-2025".postinstall]
+when = "always"
+run = '''
+{% if env.OS == 'Windows_NT' -%}
+copy /Y "%MISE_TOOL_INSTALL_PATH%\gb7714-2025.bbx" "%MISE_CONFIG_ROOT%\gb7714-2025.bbx" >nul && copy /Y "%MISE_TOOL_INSTALL_PATH%\gb7714-2025.cbx" "%MISE_CONFIG_ROOT%\gb7714-2025.cbx" >nul
+{%- else -%}
+cp "$MISE_TOOL_INSTALL_PATH/gb7714-2025.bbx" "$MISE_TOOL_INSTALL_PATH/gb7714-2025.cbx" "$MISE_CONFIG_ROOT/"
+{%- endif %}
+'''
+
+[tools."http:biber"]
+version = "2.17"
+
+[tools."http:biber".platforms]
+linux-x64   = { url = "https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/2.17/binaries/Linux/biber-linux_x86_64.tar.gz/download" }
+windows-x64 = { url = "https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/2.17/binaries/Windows/biber-MSWIN64.zip/download" }
 
 [tasks.build]
-depends = ["download-biblatex-gb7714-2025"]
+description = "编译 main.tex（自动处理 biber 与 gb7714-2025 样式）"
+alias = "buildx"
+sources = ["main.tex", "references.bib"]
+outputs = ["main.pdf"]
 run = "tectonic -X compile main.tex"
-
-[tasks.download-biblatex-gb7714-2025]
-run = """
-if [ ! -f gb7714-2025.bbx ]; then curl -L -o gb7714-2025.bbx 'https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2025/main/gb7714-2025.bbx'; fi
-if [ ! -f gb7714-2025.cbx ]; then curl -L -o gb7714-2025.cbx 'https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2025/main/gb7714-2025.cbx'; fi
-"""
-run_windows = """
-if not exist gb7714-2025.bbx curl.exe -L -o gb7714-2025.bbx "https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2025/main/gb7714-2025.bbx"
-if not exist gb7714-2025.cbx curl.exe -L -o gb7714-2025.cbx "https://raw.githubusercontent.com/hushidong/biblatex-gb7714-2025/main/gb7714-2025.cbx"
-"""
 
 
 [tasks.clean]
 run = "rm -f *.aux *.bbl *.blg *.toc *.out *.log *.bcf *.run.xml"
+run_windows = "del /Q *.aux *.bbl *.blg *.toc *.out *.log *.bcf *.run.xml 2>nul & exit /b 0"
 
 [tasks.rebuild]
 depends = ["clean", "build"]
