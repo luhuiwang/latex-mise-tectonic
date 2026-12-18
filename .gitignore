@@ -1,6 +1,10 @@
 # mise 缓存
 .mise.toml
 
+# 自动下载的 biblatex 样式文件
+gb7714-2025.bbx
+gb7714-2025.cbx
+
 # LaTeX 编译产物
 *.aux
 *.log

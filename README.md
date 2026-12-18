@@ -74,7 +74,7 @@ mise run build
 | chktex | `conda` | 1.7.9 | LaTeX 代码检查（lint） |
 | tex-fmt | `conda` | 0.5.7 | LaTeX 代码格式化 |
 
-`mise.toml` 中通过 `[env]` 自动将 biber 路径加入 `PATH`，无需手动配置。
+mise 会自动将各工具的 `bin` 目录加入 `PATH`，无需手动配置。
 
 ## 容器开发环境
 
