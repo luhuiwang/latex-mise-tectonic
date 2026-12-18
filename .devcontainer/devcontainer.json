@@ -13,7 +13,7 @@
         "vscode": {
             "extensions": [
                 "James-Yu.latex-workshop",
-                "ms-vscode.mise",
+                "hverlin.mise-vscode",
                 "fedaykindev.openchamber"
             ],
             "settings": {
