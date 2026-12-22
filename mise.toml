@@ -1,7 +1,19 @@
+# ── 依赖说明 ────────────────────────────────────────────────────────────────
+#   - biber 2.17 通过 http 后端从 SourceForge 获取（按平台指定 URL）
+#     该二进制链接 libcrypt.so.1，Linux 需系统提供此旧 ABI 库，否则报
+#     "biber: error while loading shared libraries: libcrypt.so.1"
+#       Arch:          sudo pacman -S libxcrypt-compat
+#       Debian/Ubuntu: 自带 libcrypt1，通常无需额外安装
+#     注意不要换成更新的系统 biber：Tectonic 0.17.0 的默认 bundle 固定
+#     biblatex 3.17（2022/02/02），与 biber 2.17 配对（如 Arch extra/biber
+#     2.24 会因 biblatex 版本不匹配而失败）
+#   - chktex / tectonic / tex-fmt 来自 conda-forge（conda: 后端），
+#     不依赖系统 TeX Live
+
 [tools]
-"conda:chktex" = "1.7.9"
-"conda:tectonic" = "0.16.9"
-"conda:tex-fmt" = "0.5.7"
+"conda:chktex" = "1.7.10"
+"conda:tectonic" = "0.17.0"
+"conda:tex-fmt" = "0.6.0"
 
 # 可固定为指定 tag 或 commit，这里以 GitHub 仓库归档包为例
 [tools."http:biblatex-gb7714-2025"]
