@@ -11,7 +11,7 @@
 #     不依赖系统 TeX Live
 
 [tools]
-"conda:chktex" = "1.7.10"
+"conda:chktex" = "1.7.9"
 "conda:tectonic" = "0.17.0"
 "conda:tex-fmt" = "0.6.0"
 
